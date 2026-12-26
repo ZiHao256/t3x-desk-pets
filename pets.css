@@ -1,6 +1,6 @@
 /* ==========================================================================
    t3code-enhancer · Desktop Pets Motion & Visual Layer (.t3x-pet-*)
-   宿位于 [data-slot="composer-host"] 顶部边缘；所有动效仅驱动 transform / opacity
+   宿位于输入框外壳（host.dom.composer）顶部边缘；所有动效仅驱动 transform / opacity
    绝不动画 left，绝不覆写 .t3x-pet-sprite 的 background-* 属性
    ========================================================================== */
 

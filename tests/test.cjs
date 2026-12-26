@@ -29,6 +29,11 @@ function test(name, fn) {
 }
 
 // 扩展脚本作为 function(host){…} 的函数体执行，这里只检查能编译。
+test("只用宿主写进文档的接口：不碰 T3 的内部文件、数据和界面结构，T3 升级时不用跟着改", () => {
+  const { web, styles = [] } = JSON.parse(read("plugin.json")).entries;
+  for (const f of [web, styles].flat()) assert.doesNotMatch(read(f), /host\.t3\b|["'`]\/assets\/|\bimport\(|\[data-(?:slot|testid)/, f);
+});
+
 test("脚本能编译", () => {
   const m = JSON.parse(read("plugin.json"));
   new Function("host", [].concat(m.entries.web).map(read).join("\n;\n"));
